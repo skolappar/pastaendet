@@ -122,8 +122,8 @@
     {
       pastaende: "Klardryck ger dig mycket mer energi.",
       undersokning: {
-        text: "Undersökningen: 30 personer. 15 fick Klardryck, 15 fick en sockerlösning. 16 av 30 (53 procent) i dryckgruppen kände sig piggare. 14 av 30 (47 procent) i sockergruppen.",
-        na: 30, xa: 16, nb: 30, xb: 14, procentA: 53, procentB: 47, hedge: true
+        text: "Undersökningen: 30 personer. 15 fick Klardryck, 15 fick en sockerlösning. 8 av 15 (53 procent) i dryckgruppen kände sig piggare. 7 av 15 (47 procent) i sockergruppen.",
+        na: 15, xa: 8, nb: 15, xb: 7, procentA: 53, procentB: 47, hedge: true
       },
       val: [
         { text: "Nästan samma andel kände sig piggare – skillnaden är knappt märkbar.", roll: "ratt" },
@@ -136,7 +136,7 @@
     {
       pastaende: "Filtret med den nya massan renar vatten bättre.",
       undersokning: {
-        text: "Undersökningen: 10 liter smutsigt vatten, fem liter per filter. Nya filtret gjorde 9 av 10 liter klara. Gamla filtret gjorde 8 av 10 liter klara.",
+        text: "Undersökningen: 20 liter smutsigt vatten, tio liter per filter. Nya filtret gjorde 9 av 10 liter klara. Gamla filtret gjorde 8 av 10 liter klara.",
         na: 10, xa: 9, nb: 10, xb: 8, procentA: 90, procentB: 80, hedge: true
       },
       val: [
@@ -145,7 +145,7 @@
         { text: "Gamla filtret klarade sig bättre än det nya.", roll: "omvand" }
       ],
       ratt: 0,
-      forklaring: "Nya filtret tog en liter mer av tio. Det är en liten skillnad, och provet var bara tio liter – en sådan skillnad kan bero på slumpen."
+      forklaring: "Nya filtret gjorde en liter mer klar av tio. Det är en liten skillnad, och varje filter prövades bara med tio liter – en sådan skillnad kan bero på slumpen."
     },
     {
       pastaende: "Luftrenaren i klassrummet gör att eleverna får mindre huvudvärk.",
@@ -170,7 +170,7 @@
       val: [
         { text: "Skillnaden är stor – men företaget granskade sig självt.", roll: "ratt" },
         { text: "Socker är därför helt ofarligt i alla mängder.", roll: "overreach" },
-        { text: "Sockeret gjorde gruppen sämre än vanlig kost.", roll: "omvand" }
+        { text: "Sockret gjorde gruppen sämre än vanlig kost.", roll: "omvand" }
       ],
       ratt: 0,
       forklaring: "Stor skillnad – men i en undersökning som företaget själv gjort och som ska sälja sockret. När granskaren har intresse i saken behövs en oberoende undersökning, även med stora siffror."
@@ -202,7 +202,7 @@
       },
       val: [
         { text: "Fler kände sig piggare, men undersökningen var liten och beställd av säljaren.", roll: "ratt" },
-        { text: "Drycken gör alla elever piggare och starkare.", roll: "overreach" },
+        { text: "Drycken gör alla piggare och starkare.", roll: "overreach" },
         { text: "Sockerlösningen verkade bättre än drycken.", roll: "omvand" }
       ],
       ratt: 0,
@@ -237,7 +237,7 @@
       forklaring: "Den oberoende undersökningen fick ett svagare resultat än den säljaren beställt. Då är det reklamsiffrorna man ska vara extra försiktig med."
     },
     {
-      pastaende: "Är fisken i Sjön farlig? Kartläggningen svarar.",
+      pastaende: "Är fisken i sjön farlig? Kartläggningen svarar.",
       undersokning: {
         text: "Kartläggningen: abborre från sjön innehöll i genomsnitt 0,3 mg/kg av miljögiftet. Gränsvärdet för mat i övningen är 0,2 mg/kg.",
         na: null, xa: null, nb: null, xb: null, procentA: 0.3, procentB: 0.2, grupper: false, jämfor: "gränsvärde", hedge: true
@@ -267,7 +267,7 @@
         niva: niva, index: i,
         pastaende: u.pastaende,
         kalla: u.kalla || null,
-        etikett: ETIKETT[u.etikett] || (u.undersokning && u.undersokning.kalla ? "UNDERSÖKNING" : ""),
+        etikett: ETIKETT[u.etikett] || (u.undersokning ? "UNDERSÖKNING" : ""),
         undersokning: u.undersokning || null,
         val: u.val,
         ratt: u.ratt,

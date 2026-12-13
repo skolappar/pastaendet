@@ -38,30 +38,6 @@
     }
   }
 
-  /* ---------- kotten ---------- */
-  var KOTT = {
-    glad: "M50 8 C20 8 8 30 8 58 C8 86 24 96 50 96 C76 96 92 86 92 58 C92 30 80 8 50 8 Z",
-    tva: function (mun) {
-      return mun === "glad" ? "M38 66 C44 74 56 74 62 66"
-        : mun === "tänker" ? "M40 70 L60 70"
-        : mun === "förvånad" ? "M50 70 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0"
-        : "M40 62 Q50 74 60 62";
-    }
-  };
-
-  function kottSVG(humör) {
-    humör = humör || "glad";
-    return '<svg viewBox="0 0 100 104" class="kotten" aria-hidden="true">' +
-      '<path d="' + KOTT.glad + '" fill="#a97142" stroke="#6b4423" stroke-width="3"/>' +
-      '<path d="M28 34 L50 12 L72 34 Z" fill="#5b8c4a" stroke="#3e6134" stroke-width="2"/>' +
-      '<circle cx="38" cy="46" r="7" fill="#fff" stroke="#6b4423" stroke-width="2"/>' +
-      '<circle cx="62" cy="46" r="7" fill="#fff" stroke="#6b4423" stroke-width="2"/>' +
-      '<circle cx="' + (humör === "tänker" ? 40 : 38) + '" cy="47" r="3" fill="#2b2b2b"/>' +
-      '<circle cx="' + (humör === "tänker" ? 64 : 62) + '" cy="47" r="3" fill="#2b2b2b"/>' +
-      '<path d="' + KOTT.tva(humör) + '" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>' +
-      '</svg>';
-  }
-
   /* ---------- händelser ---------- */
   function event(namn, varde) {
     if (window.skolappar && window.skolappar.event) {
@@ -140,10 +116,18 @@
   function byggSvar() {
     var u = UPPTAG[S.niva][S.i];
     els.svarrad.innerHTML = "";
-    u.val.forEach(function (v, nr) {
+    /* Korten i slumpad ordning, så att rätt kort inte alltid står först. */
+    var ordning = [0, 1, 2].slice(0, u.val.length);
+    for (var k = ordning.length - 1; k > 0; k -= 1) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = ordning[k]; ordning[k] = ordning[j]; ordning[j] = t;
+    }
+    ordning.forEach(function (nr, plats) {
+      var v = u.val[nr];
       var b = document.createElement("button");
       b.className = "val-kort";
-      b.setAttribute("aria-label", "Svarsalternativ " + (nr + 1) + ": " + v.text);
+      b.dataset.nr = nr;
+      b.setAttribute("aria-label", "Svarsalternativ " + (plats + 1) + ": " + v.text);
       b.dataset.roll = v.roll;
       b.textContent = v.text;
       b.addEventListener("click", function () { svara(nr); });
@@ -155,9 +139,10 @@
     if (S.lage !== "spela") return;
     var u = UPPTAG[S.niva][S.i];
     var knappar = els.svarrad.querySelectorAll(".val-kort");
+    function kort(n) { return els.svarrad.querySelector('.val-kort[data-nr="' + n + '"]'); }
     if (nr === u.ratt) {
       S.lage = "forklaring";
-      knappar[nr].classList.add("ratt-val");
+      kort(nr).classList.add("ratt-val");
       knappar.forEach(function (b) { b.disabled = true; });
       if (S.fel === 0) {
         S.stjarnor += 1;
@@ -173,8 +158,8 @@
       sag(u.forklaring);
     } else {
       S.fel += 1;
-      knappar[nr].classList.add("fel-val");
-      knappar[nr].disabled = true;
+      kort(nr).classList.add("fel-val");
+      kort(nr).disabled = true;
       if (S.fel === 1) {
         els.fblad.textContent = D.FEL_TEXT;
         els.fblad.hidden = false;
@@ -182,7 +167,7 @@
         sag(D.FEL_TEXT);
       } else {
         var ratt = UPPTAG[S.niva][S.i].ratt;
-        knappar[ratt].classList.add("pulsar");
+        kort(ratt).classList.add("pulsar");
         els.fblad.textContent = "Prova det kort som pulserar.";
         els.fblad.hidden = false;
         event("hint");
@@ -232,7 +217,6 @@
     event("round_done", Math.round(S.klara / 15 * 100));
     els.slutskarm.hidden = false;
     document.getElementById("slut-stjarnor").textContent = S.stjarnor + " ★ av 15";
-    document.getElementById("slut-kott").innerHTML = kottSVG("glad");
     sag(D.SLUT_ROST);
   }
 
@@ -265,8 +249,6 @@
   }
 
   function ladda() {
-    document.getElementById("start-kott").innerHTML = kottSVG("glad");
-    document.getElementById("nivaklar-kott").innerHTML = kottSVG("glad");
     els.startskarm.querySelector(".play").addEventListener("click", starta);
     els.nastaknapp.addEventListener("click", nasta);
     els.slutskarm.querySelector(".replay").addEventListener("click", startaOm);

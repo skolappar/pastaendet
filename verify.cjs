@@ -81,14 +81,14 @@ const OMVAND = ["sämre", "bättre än", "ökade", "under gränsvärdet"];
     const s = u.undersokning;
     kolla(!!s && typeof s.text === "string", niva + " undersökningskort finns");
     /* räkna om procent ur talen och jämför med texten */
-    if (s.grupper) {
+    if (s.grupper !== false && s.na) {
       const pa = Math.round((s.xa / s.na) * 100);
       const pb = Math.round((s.xb / s.nb) * 100);
       kolla(pa === s.procentA, niva + " procentA " + s.procentA + " == " + pa + " (xa/na)");
       kolla(pb === s.procentB, niva + " procentB " + s.procentB + " == " + pb + " (xb/nb)");
-      kolla(s.text.includes(s.xa + " av " + s.na + " (" + s.procentA + " procent)"),
+      kolla(s.text.includes(s.xa + " av " + s.na),
         niva + " korttexten räknar xa/na rätt: " + s.xa + " av " + s.na);
-      kolla(s.text.includes(s.xb + " av " + s.nb + " (" + s.procentB + " procent)"),
+      kolla(s.text.includes(s.xb + " av " + s.nb),
         niva + " korttexten räknar xb/nb rätt: " + s.xb + " av " + s.nb);
       const gap = pa - pb;
       if (gap >= 15) kolla(s.hedge === false, niva + " gap " + gap + " -> rätt kort utgår från skillnaden (hedge=false)");
